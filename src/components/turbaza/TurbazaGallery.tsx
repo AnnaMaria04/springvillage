@@ -43,8 +43,8 @@ export function TurbazaGallery({ images }: { images: GalleryImage[] }) {
             key={img.src}
             type="button"
             onClick={() => setOpenIdx(i)}
-            aria-label="Открыть фото"
-            className="group relative aspect-[3/4] rounded-3xl overflow-hidden cursor-pointer"
+            aria-label={`Открыть фото: ${img.alt}`}
+            className="group relative aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer"
           >
             <Image
               src={img.src}
@@ -109,7 +109,7 @@ export function TurbazaGallery({ images }: { images: GalleryImage[] }) {
             <img
               src={images[openIdx!].src}
               alt={images[openIdx!].alt}
-              className="max-w-[92vw] max-h-[84vh] w-auto h-auto object-contain rounded-2xl shadow-2xl"
+              className="max-w-[92vw] max-h-[78dvh] w-auto h-auto object-contain rounded-2xl shadow-2xl"
             />
             <figcaption className="text-center text-white/70 text-sm mt-3 max-w-[92vw] px-4">
               {images[openIdx!].alt}

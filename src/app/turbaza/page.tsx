@@ -50,12 +50,16 @@ export default function TurbazaPage() {
           ),
         }}
       />
-      <header className="relative overflow-hidden bg-pine text-white">
-        <Image src="/images/turbaza/turbaza-dock-boats.jpg" fill alt="" priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-24">
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">Турбаза Михалёвское</h1>
-          <p className="mt-3 text-base text-white/90">Кемпинг на берегу озера · 135 км от Петербурга</p>
+      <header className="bg-pine text-white">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1fr] lg:items-stretch">
+          <div className="flex flex-col justify-center px-5 sm:px-8 lg:pl-12 lg:pr-10 py-9 sm:py-12 lg:py-16">
+            <p className="text-xs uppercase tracking-[0.2em] font-semibold text-white/65 mb-3">Отдых на природе</p>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">Турбаза Михалёвское</h1>
+            <p className="mt-3 text-sm sm:text-base text-white/85 max-w-md">Кемпинг на берегу озера · 135 км от Петербурга</p>
+          </div>
+          <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] overflow-hidden">
+            <Image src="/images/turbaza/turbaza-dock-boats.jpg" fill alt="Михалёвское озеро, причал и лодка на турбазе" priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[center_27%]" />
+          </div>
         </div>
       </header>
 
@@ -91,10 +95,10 @@ export default function TurbazaPage() {
           <div className="space-y-5">
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
               <Image
-                src="/images/turbaza/turbaza-ponton-boat.jpg"
+                src="/images/territory/territory-glamping-tent.jpg"
                 fill
-                alt="Понтон и лодка на Михалёвском озере"
-                style={{ objectFit: "cover", objectPosition: "center 50%" }}
+                alt="Палатка на деревянной площадке среди деревьев на турбазе"
+                style={{ objectFit: "cover", objectPosition: "center 58%" }}
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
