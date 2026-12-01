@@ -13,15 +13,15 @@ function fmt(n: number) {
 export function Pricing() {
   const { openBooking } = useBooking();
   return (
-    <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
+    <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-20 lg:py-28">
       {/* Price list */}
-      <div className="space-y-3 mb-16">
+      <div className="space-y-3 mb-8 sm:mb-16">
         {PRICE_TIERS.map((tier) => (
           <button
             key={tier.label}
             onClick={() => openBooking({ nights: tier.nightsCount })}
             className={cn(
-              "group w-full flex items-center justify-between gap-6 rounded-3xl border px-6 py-6 sm:px-8 transition-all duration-300 hover:shadow-[0_18px_40px_-22px_rgba(30,35,31,0.35)] cursor-pointer text-left",
+              "group w-full flex items-center justify-between gap-3 sm:gap-6 rounded-2xl sm:rounded-3xl border px-4 py-4 sm:py-6 sm:px-8 transition-all duration-300 hover:shadow-[0_18px_40px_-22px_rgba(30,35,31,0.35)] cursor-pointer text-left",
               tier.highlighted
                 ? "border-wood bg-cream hover:bg-wood/5"
                 : "border-border bg-white hover:border-foreground/20"
@@ -45,7 +45,7 @@ export function Pricing() {
                   <span className="text-wood font-semibold"> · экономия {tier.discount.replace("−", "")}</span>
                 )}
               </p>
-              <p className="text-xs text-muted-foreground/0 group-hover:text-muted-foreground transition-colors mt-1">
+              <p className="text-xs text-muted-foreground sm:text-muted-foreground/0 sm:group-hover:text-muted-foreground transition-colors mt-1">
                 Нажмите, чтобы выбрать этот пакет →
               </p>
             </div>
@@ -55,14 +55,14 @@ export function Pricing() {
               <div className="font-display text-2xl sm:text-3xl font-bold text-pine leading-none">
                 {fmt(tier.totalPrice)} ₽
               </div>
-              <div className="text-sm text-muted-foreground mt-2">{fmt(tier.perNight)} ₽ / ночь</div>
+              <div className="text-xs sm:text-sm text-muted-foreground mt-2">{fmt(tier.perNight)} ₽ / ночь</div>
             </div>
           </button>
         ))}
       </div>
 
       {/* Gift certificate — quiet line */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 rounded-3xl border border-border bg-white p-6 mb-16">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 rounded-3xl border border-border bg-white p-5 sm:p-6 mb-8 sm:mb-16">
         <Gift className="w-6 h-6 text-wood shrink-0" />
         <div className="flex-1">
           <h3 className="font-display text-xl font-bold text-foreground mb-1">{GIFT_CERT.title}</h3>
@@ -83,7 +83,7 @@ export function Pricing() {
         <div className="flex flex-col lg:flex-row items-stretch">
 
           {/* Left: info */}
-          <div className="flex-1 p-8 sm:p-10 lg:p-12">
+          <div className="flex-1 p-5 sm:p-10 lg:p-12">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-3">
               Бронирование
             </p>
@@ -113,7 +113,7 @@ export function Pricing() {
           </div>
 
           {/* Right: CTA */}
-          <div className="lg:w-72 flex flex-col items-center justify-center gap-5 p-8 sm:p-10 lg:p-12 bg-pine/[0.04] border-t lg:border-t-0 lg:border-l border-pine/15">
+          <div className="lg:w-72 flex flex-col items-center justify-center gap-5 p-5 sm:p-10 lg:p-12 bg-pine/[0.04] border-t lg:border-t-0 lg:border-l border-pine/15">
             <div className="text-center">
               <p className="font-display text-3xl font-bold text-pine leading-none">
                 20 000 ₽

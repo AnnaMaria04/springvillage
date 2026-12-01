@@ -44,8 +44,8 @@ export function Contacts() {
   }
 
   return (
-    <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+    <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-10 sm:py-20 lg:py-28">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
         {/* Channels */}
         <div>
           <div className="space-y-3">
@@ -104,7 +104,7 @@ export function Contacts() {
                   name="name"
                   required
                   placeholder="Имя"
-                  className="h-12 rounded-2xl border border-border px-4 text-sm focus:outline-none focus:border-primary bg-background"
+                  className="h-12 rounded-2xl border border-border px-4 text-base sm:text-sm focus:outline-none focus:border-primary bg-background"
                 />
                 <input
                   name="phone"
@@ -125,7 +125,7 @@ export function Contacts() {
                 rows={5}
                 required
                 placeholder="Сообщение"
-                className="w-full rounded-2xl border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary bg-background resize-none"
+                className="w-full rounded-2xl border border-border px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-primary bg-background resize-none"
               />
               <ConsentFields idPrefix="contact" consent={consent} onConsentChange={setConsent} />
               {status === "error" && <p className="text-xs text-red-500">{err}</p>}

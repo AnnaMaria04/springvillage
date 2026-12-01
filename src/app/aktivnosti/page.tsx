@@ -20,7 +20,7 @@ export default function AktivnostiPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([{ name: "Главная", url: "/" }, { name: "Активности", url: "/aktivnosti" }])) }} />
-      <header className="relative bg-pine overflow-hidden min-h-[320px] flex flex-col justify-end">
+      <header className="relative bg-pine overflow-hidden min-h-[250px] sm:min-h-[320px] flex flex-col justify-end">
         <Image
           src="/images/territory/feature-lake-sunset.jpg"
           fill
@@ -32,7 +32,7 @@ export default function AktivnostiPage() {
         />
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.55)_0%,transparent_60%)]" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-28 pb-16 lg:pt-36 lg:pb-20">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-24 pb-9 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-20">
           <nav className="flex items-center gap-1.5 text-white/50 text-sm mb-5">
             <Link href="/" className="hover:text-white transition-colors">Главная</Link>
             <span>/</span>
@@ -47,7 +47,7 @@ export default function AktivnostiPage() {
           >
             Активности
           </h1>
-          <p className="text-white/65 text-lg leading-relaxed mt-6 max-w-xl">
+          <p className="text-white/65 text-base sm:text-lg leading-relaxed mt-3 sm:mt-6 max-w-xl">
             SUP, рыбалка, мангал и родник летом. Коньки, лыжи и зимняя рыбалка — зимой.
           </p>
         </div>
