@@ -211,7 +211,7 @@ export function KorbiOverlay() {
             <iframe
               key={iframeSrc}
               src={iframeSrc}
-              title="Бронирование коттеджа"
+              title={uid === TURBAZA_UID ? "Бронирование турбазы" : "Бронирование коттеджа"}
               className="absolute inset-0 w-full h-full border-0 bg-white"
               allow="payment"
               onLoad={() => setLoading(false)}

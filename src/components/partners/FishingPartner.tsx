@@ -19,9 +19,9 @@ const PHOTOS = [
   { src: "/images/partners/fishing-trophy-3.jpg", alt: "Корпоративный выезд на рыбалку — трофейная щука" },
 ];
 
-export function FishingPartner({ id, tone = "white" }: { id?: string; tone?: "white" | "cream" }) {
+export function FishingPartner({ id, tone = "white", turbaza = false }: { id?: string; tone?: "white" | "cream"; turbaza?: boolean }) {
   return (
-    <section id={id} className={tone === "cream" ? "bg-cream" : "bg-background"}>
+    <section id={id} className={tone === "cream" ? "bg-cream scroll-mt-24" : "bg-background scroll-mt-24"}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-10 lg:pt-14 pb-16 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
@@ -84,7 +84,7 @@ export function FishingPartner({ id, tone = "white" }: { id?: string; tone?: "wh
               Рыбалку организует независимый партнёр: программа, свободные даты и оплата —
               напрямую с гидом. При записи скажите, что вы от{" "}
               <span className="text-foreground font-medium">Spring Village</span>. Мы отвечаем
-              за проживание — коттедж WILD и турбазу.
+              за {turbaza ? "отдых на турбазе." : "проживание — коттедж WILD и турбазу."}
             </p>
 
             <p className="text-[11px] text-muted-foreground/60 leading-snug">
