@@ -27,9 +27,9 @@ export function TurbazaShell({ children }: { children: React.ReactNode }) {
     <>
       <header className="sticky top-0 z-50 bg-white border-b border-border">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-[68px] flex items-center justify-between gap-4">
-          <a href="/turbaza" onClick={() => setOpen(false)} className="shrink-0">
+          <a href="/turbaza/" onClick={() => setOpen(false)} className="shrink-0">
             <span className="font-display text-2xl font-bold leading-none block">Spring Village</span>
-            <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-muted-foreground block mt-1">Турбаза Михалёвское</span>
+            <span className="text-[11px] font-semibold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-muted-foreground block mt-1">Турбаза Михалёвское</span>
           </a>
           <nav aria-label="Навигация турбазы" className="hidden lg:flex items-center gap-5 text-sm font-medium">
             {links.map(link => <a key={link.href} href={link.href} className="hover:text-primary">{link.label}</a>)}
@@ -39,7 +39,7 @@ export function TurbazaShell({ children }: { children: React.ReactNode }) {
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-        {open && <nav id="turbaza-menu" aria-label="Навигация турбазы" className="absolute top-full inset-x-0 lg:hidden bg-white border-b border-border shadow-sm px-5 py-2">
+        {open && <nav id="turbaza-menu" aria-label="Навигация турбазы" className="absolute top-full inset-x-0 lg:hidden bg-white border-b border-border shadow-sm px-5 py-2 max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain">
           {links.map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="block py-3 border-b border-border last:border-0 text-sm font-medium">{link.label}</a>)}
         </nav>}
       </header>

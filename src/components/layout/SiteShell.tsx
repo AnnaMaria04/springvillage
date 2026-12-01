@@ -16,7 +16,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header />
-      <main id="content" className="flex-1 pb-[58px] md:pb-0">
+      <main id="content" className="flex-1 min-w-0">
         <PageTransition>{children}</PageTransition>
       </main>
       <Footer />

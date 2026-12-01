@@ -97,7 +97,7 @@ export function Hero() {
   }, [cur, autoPlay]);
 
   return (
-    <section aria-label="Spring Village — отдых у озера" aria-roledescription="карусель" className="relative h-[100svh] min-h-[680px] md:min-h-[620px] overflow-hidden bg-[#0c110e]">
+    <section aria-label="Spring Village — отдых у озера" aria-roledescription="карусель" className="relative h-[100svh] min-h-[600px] md:min-h-[620px] overflow-hidden bg-[#0c110e]">
       <h1 className="sr-only">Spring Village — коттедж WILD у Михалёвского озера</h1>
       {/* Background images — cross-fade with Ken Burns zoom per slide */}
       {SLIDES.map((slide, i) => (
@@ -148,8 +148,8 @@ export function Hero() {
           }`}
         >
           <div className="absolute inset-x-0 bottom-0">
-          <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-56 md:pb-20">
-            <p className="text-white/70 text-[13px] font-semibold uppercase tracking-[0.25em] mb-3" style={{ textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
+          <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-[calc(9rem+env(safe-area-inset-bottom,0px))] lg:pb-20">
+            <p className="text-white/70 text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.18em] sm:tracking-[0.25em] mb-3" style={{ textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}>
               {CONTACT.addressShort} · {slide.label}
             </p>
             <p className="font-display font-bold text-white leading-[0.93] tracking-tight mb-4" style={{ fontSize: "clamp(2.5rem, 5.5vw, 4.75rem)" }}>
@@ -157,7 +157,7 @@ export function Hero() {
                 <span key={j}>{line}{j < arr.length - 1 && <>{" "}<br className="hidden sm:block" /></>}</span>
               ))}
             </p>
-            <p className="text-white/80 text-base leading-relaxed max-w-md mb-7" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}>
+            <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-md mb-4 sm:mb-7" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}>
               {slide.subtitle}
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -165,7 +165,7 @@ export function Hero() {
                 <>
                   <button
                     onClick={() => openBooking()}
-                    className="btn-lux h-14 px-10 rounded-full bg-wood text-white text-base font-semibold hover:bg-wood/90 inline-flex items-center cursor-pointer shadow-lg"
+                    className="btn-lux h-12 lg:h-14 px-6 lg:px-10 rounded-full bg-wood text-white text-base font-semibold hover:bg-wood/90 inline-flex items-center cursor-pointer shadow-lg"
                   >
                     Забронировать
                   </button>
@@ -188,7 +188,7 @@ export function Hero() {
       ))}
 
       {/* Dots — pushed above mobile booking bar */}
-      <div className="absolute bottom-36 md:bottom-5 left-6 md:left-auto md:right-28 z-30 flex items-center">
+      <div className="absolute bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:bottom-5 left-5 lg:left-auto lg:right-28 z-30 flex items-center">
         {SLIDES.map((_, i) => (
           <button
             key={i}

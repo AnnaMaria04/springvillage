@@ -117,7 +117,9 @@ export function KorbiOverlay() {
   return (
     <div
       role="dialog"
-      aria-modal="true"
+      aria-modal={isOpen ? true : undefined}
+      aria-hidden={!isOpen}
+      inert={!isOpen}
       aria-label="Бронирование"
       className={[
         "fixed inset-0 z-[100] flex items-center justify-center",
@@ -144,20 +146,20 @@ export function KorbiOverlay() {
         ].join(" ")}
       >
         {/* Chrome bar */}
-        <div className="flex items-center shrink-0 px-5 py-3" style={{ background: "#2F3E34" }}>
-          <p className="text-sm font-semibold leading-none" style={{ color: "#F4EFE4" }}>
+        <div className="flex items-center gap-2 shrink-0 px-3 sm:px-5 py-3" style={{ background: "#2F3E34" }}>
+          <p className="min-w-0 text-sm font-semibold leading-snug" style={{ color: "#F4EFE4" }}>
             {uid === TURBAZA_UID ? "Бронирование · Турбаза Михалёвское" : "Бронирование · Коттедж WILD"}
           </p>
           <button
             ref={closeRef}
             onClick={closeBooking}
-            className="ml-auto flex items-center gap-1.5 text-sm font-medium rounded-md px-3 py-2.5 transition-colors cursor-pointer"
+            className="ml-auto shrink-0 flex items-center gap-1.5 text-sm font-medium rounded-md px-3 py-2.5 transition-colors cursor-pointer"
             style={{ color: "rgba(244,239,228,.5)" }}
             onMouseEnter={e => (e.currentTarget.style.color = "#C2A06B")}
             onMouseLeave={e => (e.currentTarget.style.color = "rgba(244,239,228,.5)")}
             aria-label="Закрыть окно бронирования"
           >
-            Закрыть окно <X className="w-4 h-4" />
+            <span className="hidden sm:inline">Закрыть окно</span><X className="w-4 h-4" />
           </button>
         </div>
 
@@ -204,7 +206,7 @@ export function KorbiOverlay() {
         )}
 
         {/* ── Booking step: single lazy iframe ── */}
-        <div className={`relative overflow-hidden bg-white ${step === "booking" ? "flex-1" : "hidden"}`}>
+        <div className={`relative min-h-0 overflow-hidden bg-white ${step === "booking" ? "flex-1" : "hidden"}`}>
 
           {/* Iframe only exists in DOM while modal is open */}
           {iframeSrc && (
