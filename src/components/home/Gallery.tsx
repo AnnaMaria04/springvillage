@@ -63,13 +63,13 @@ export function Gallery() {
 
   return (
     <>
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 auto-rows-[260px] lg:auto-rows-[320px]">
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-20 lg:py-28">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 auto-rows-[160px] sm:auto-rows-[260px] lg:auto-rows-[320px]">
           {photos.map((p, i) => (
             <Reveal
               key={i}
               delay={Math.min(i * 60, 360)}
-              className="media group relative rounded-3xl overflow-hidden"
+              className="media group relative rounded-xl sm:rounded-3xl overflow-hidden"
               style={{ gridColumn: p.wide ? "span 2" : undefined }}
             >
               <Image
@@ -81,7 +81,7 @@ export function Gallery() {
                 sizes={p.wide ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 67vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
                 loading="lazy"
               />
-              <span className="absolute bottom-3 left-3 z-10 text-xs font-medium text-white/85 bg-black/30 rounded-full px-2.5 py-1 backdrop-blur-sm">
+              <span className="absolute bottom-2 left-2 right-2 sm:right-auto sm:bottom-3 sm:left-3 z-10 text-xs font-medium text-white/85 bg-black/30 rounded-full px-2.5 py-1 backdrop-blur-sm">
                 {p.label}
               </span>
               <button

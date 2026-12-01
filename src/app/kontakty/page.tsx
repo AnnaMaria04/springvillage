@@ -26,11 +26,11 @@ export default function KontaktyPage() {
         subtitle="Ответим быстро — обычно в течение часа."
       />
       <Contacts />
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-20 lg:pb-28">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-10 sm:pb-20 lg:pb-28">
         <LazyMap
           src={LOCATION.yandexMapUrl}
           title="Spring Village на карте"
-          className="rounded-3xl overflow-hidden border border-border h-[360px] lg:h-[440px]"
+          className="rounded-3xl overflow-hidden border border-border h-[280px] sm:h-[360px] lg:h-[440px]"
         />
       </div>
     </>

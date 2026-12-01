@@ -15,7 +15,7 @@ export default function DorogaPage() {
   return (
     <div className="min-h-screen bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([{ name: "Главная", url: "/" }, { name: "Как добраться", url: "/doroga" }])) }} />
-      <div className="bg-pine pt-28 pb-14 px-6 sm:px-8 lg:px-12">
+      <div className="bg-pine pt-24 sm:pt-28 pb-9 sm:pb-14 px-5 sm:px-6 sm:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/50 mb-3">Навигация</p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-2">
@@ -25,12 +25,12 @@ export default function DorogaPage() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 py-16 space-y-12">
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 py-9 sm:py-16 space-y-8 sm:space-y-12">
         {/* Interactive map (deferred until scrolled near) */}
         <LazyMap
           src={LOCATION.yandexMapUrl}
           title="Spring Village на Михалёвском озере"
-          className="relative rounded-3xl overflow-hidden border border-border shadow-sm h-[400px]"
+          className="relative rounded-3xl overflow-hidden border border-border shadow-sm h-[280px] sm:h-[400px]"
         />
 
         {/* Coords + address */}
@@ -57,7 +57,7 @@ export default function DorogaPage() {
             </div>
             <div>
               <h2 className="font-display text-2xl font-bold text-foreground">На автомобиле</h2>
-              <div className="flex gap-3 text-sm text-muted-foreground">
+              <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> ~2 часа</span>
                 <span>· 127 км от СПб</span>
               </div>
@@ -110,7 +110,7 @@ export default function DorogaPage() {
             </div>
             <div>
               <h2 className="font-display text-2xl font-bold text-foreground">На электричке</h2>
-              <div className="flex gap-3 text-sm text-muted-foreground">
+              <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> ~2.5–3 часа</span>
               </div>
             </div>

@@ -28,11 +28,11 @@ const footerLinks = {
 
 export function Footer() {
   return (
-    <footer className="bg-pine text-white pb-[58px] md:pb-0">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+    <footer className="bg-pine text-white pb-[calc(56px+env(safe-area-inset-bottom,0px))] lg:pb-0">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-9 sm:py-14">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-7 lg:gap-10">
           {/* Brand */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2">
             <Link href="/" className="mb-5 block">
               <span className="font-display text-2xl font-bold block leading-none">{SITE.name}</span>
               <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/45 block mt-0.5">{SITE.houseName}</span>

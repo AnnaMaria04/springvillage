@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { Onest, Cormorant } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/global/WhatsAppButton";
-import { MobileBookBar } from "@/components/layout/MobileBookBar";
 import { CookieBanner } from "@/components/global/CookieBanner";
 import { Metrica } from "@/components/global/Metrica";
 import { SITE } from "@/content/site";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { BookingProvider } from "@/context/booking-context";
-import { PageTransition } from "@/components/layout/PageTransition";
 
 const onest = Onest({
   variable: "--font-onest",
@@ -92,13 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Перейти к содержанию
         </a>
         <BookingProvider>
-          <Header />
-          <main id="content" className="flex-1 pb-[58px] md:pb-0">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <Footer />
-          <WhatsAppButton />
-          <MobileBookBar />
+          <SiteShell>{children}</SiteShell>
           <CookieBanner />
         </BookingProvider>
       </body>

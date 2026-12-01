@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Phone, MapPin, Flame } from "lucide-react";
-import { PageHero } from "@/components/layout/PageHero";
-import { BookingBar } from "@/components/home/BookingBar";
+import { Phone, Flame } from "lucide-react";
 import { BookingButton } from "@/components/booking/BookingButton";
 import { TurbazaGallery } from "@/components/turbaza/TurbazaGallery";
 import { FishingPartner } from "@/components/partners/FishingPartner";
@@ -11,32 +9,28 @@ import { TURBAZA_UID } from "@/content/booking";
 import { campgroundSchema, breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Тур база Михалёвское — 500 м берега, песчаный пляж, аренда лодок",
+  title: "Турбаза Михалёвское — 500 м берега, песчаный пляж, аренда лодок",
   description:
-    "500 метров берега с песчаным пляжем у Михалёвского озера. Кемпинг у воды, аренда лодок, слип для сапов, трофейная рыбалка с гидом. 1,5 км от коттеджа WILD. 135 км от Петербурга.",
+    "500 метров берега с песчаным пляжем у Михалёвского озера. Кемпинг у воды, аренда лодок, слип для сапов, трофейная рыбалка с гидом. 135 км от Петербурга.",
   alternates: { canonical: "/turbaza" },
+  keywords: ["турбаза Михалёвское", "кемпинг Ленинградская область", "отдых на озере", "аренда лодок", "песчаный пляж"],
+  twitter: { card: "summary_large_image", title: "Турбаза Михалёвское", description: "Кемпинг у воды, песчаный пляж и аренда лодок.", images: ["/images/turbaza/turbaza-dock-boats.jpg"] },
+  other: { "yandex": "all", "geo.region": "RU-LEN", "geo.placename": "пос. Михалёво, Выборгский район", "geo.position": "", "ICBM": "" },
   openGraph: {
-    title: "Тур база Михалёвское — 500 м берега с пляжем",
-    description: "500 м берега, песчаный пляж, аренда лодок, кемпинг у воды. 1,5 км от коттеджа WILD.",
+    title: "Турбаза Михалёвское — 500 м берега с пляжем",
+    description: "500 м берега, песчаный пляж, аренда лодок, кемпинг у воды.",
     images: [{ url: "/images/turbaza/turbaza-dock-boats.jpg", width: 1200, height: 630, alt: "Пирс и лодки на Михалёвском озере" }],
   },
 };
 
 
 const features = [
-  { title: "Песчаный пляж", detail: "Мягкое дно и прямой выход к воде" },
-  { title: "Кемпинг у озера", detail: "Места для палаток на берегу" },
+  { title: "Песчаный пляж", detail: "Мягкое дно" },
+  { title: "Кемпинг у озера", detail: "Палатки у воды" },
   { title: "Слип", detail: "Для SUP, байдарок и лодок" },
-  { title: "Прокат лодок", detail: "По предварительной записи" },
+  { title: "Прокат лодок", detail: "По записи" },
 ];
 
-const highlights = [
-  "1,5 км от коттеджа WILD",
-  "135 км от Петербурга",
-  "500 м частной береговой линии",
-  "Площадки с электричеством и мангалами",
-  "Трофейная рыбалка с гидом — партнёр базы",
-];
 
 export default function TurbazaPage() {
   return (
@@ -56,35 +50,17 @@ export default function TurbazaPage() {
           ),
         }}
       />
-      <PageHero
-        eyebrow="В 1,5 км от коттеджа WILD"
-        title="Тур база Михалёвское"
-        subtitle="Кемпинг у озера в карельском лесу. Отдельная территория в 1,5 км от коттеджа WILD."
-        image="/images/territory/territory-glamping-tent.jpg"
-      />
-
-      {/* Booking — desktop bar / mobile buttons */}
-      <div className="hidden md:block">
-        <BookingBar uid={TURBAZA_UID} />
-      </div>
-      <div className="md:hidden flex flex-col sm:flex-row gap-3 px-6 py-8 max-w-lg mx-auto w-full">
-        <BookingButton
-          opts={{ uid: TURBAZA_UID }}
-          className="flex-1 h-13 rounded-full bg-pine text-white font-semibold text-base transition-colors hover:bg-pine/90 cursor-pointer"
-        >
-          Забронировать место
-        </BookingButton>
-        <a
-          href={`tel:${CONTACT.phoneDial}`}
-          className="flex-1 h-13 flex items-center justify-center gap-2 rounded-full border border-pine text-pine font-semibold text-base transition-colors hover:bg-pine/5"
-        >
-          <Phone className="w-4 h-4" />
-          Позвонить
-        </a>
-      </div>
+      <header className="relative overflow-hidden bg-pine text-white">
+        <Image src="/images/turbaza/turbaza-dock-boats.jpg" fill alt="" priority sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-24">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">Турбаза Михалёвское</h1>
+          <p className="mt-3 text-base text-white/90">Кемпинг на берегу озера · 135 км от Петербурга</p>
+        </div>
+      </header>
 
       {/* Main content */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-10 lg:py-14">
+      <section id="about" className="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 lg:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
 
           {/* Left — story + features */}
@@ -96,54 +72,39 @@ export default function TurbazaPage() {
               Песчаный берег. Тихий отдых.
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-              500 м частного берега Михалёвского озера, песчаный пляж и кемпинг у воды. Отдельная территория в 1,5 км от коттеджа WILD.
+              500 м частного берега, песчаный пляж и кемпинг у воды.
             </p>
-            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-4">
+            <ul className="grid grid-cols-2 gap-3">
               {features.map((feature) => (
-                <li key={feature.title} className="border-t border-border pt-3">
+                <li key={feature.title} className="min-w-0 rounded-xl border border-border p-3">
                   <h3 className="font-body text-sm font-semibold text-pine tracking-normal">{feature.title}</h3>
                   <p className="text-sm text-muted-foreground mt-1">{feature.detail}</p>
                 </li>
               ))}
             </ul>
             <p className="text-sm text-muted-foreground leading-relaxed mt-6 pl-4 border-l-2 border-wood/50">
-              Территория восстанавливается после пожара. На время реконструкции доступны кемпинговые места у воды.
+              На время реконструкции после пожара доступны кемпинговые места у воды. Есть площадки с электричеством и мангалами.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5">
-              <BookingButton opts={{ uid: TURBAZA_UID }} className="inline-flex items-center h-11 px-6 rounded-full bg-wood text-white text-sm font-semibold hover:bg-wood/90 transition-colors cursor-pointer">Выбрать место</BookingButton>
-              <a href={`tel:${CONTACT.phoneDial}`} className="text-sm text-pine py-3 link-underline">{CONTACT.phone}</a>
-            </div>
           </div>
 
-          {/* Right — photo + highlights */}
+          {/* Right — photo */}
           <div className="space-y-5">
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
               <Image
-                src="/images/turbaza/turbaza-dock-boats.jpg"
+                src="/images/turbaza/turbaza-ponton-boat.jpg"
                 fill
-                alt="Пирс и лодки на Михалёвском озере"
+                alt="Понтон и лодка на Михалёвском озере"
                 style={{ objectFit: "cover", objectPosition: "center 50%" }}
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
 
-            {/* Highlights */}
-            <div className="bg-sand rounded-2xl p-5">
-              <ul className="space-y-3">
-                {highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3 text-foreground text-sm">
-                    <MapPin className="w-4 h-4 text-moss mt-0.5 shrink-0" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </section>
 
       {/* Camp gallery — real photos of the base */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-10 lg:pb-14">
+      <section id="gallery" className="scroll-mt-24 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-8 lg:pb-14">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-4">
           Как это выглядит
         </p>
@@ -161,7 +122,7 @@ export default function TurbazaPage() {
       </section>
 
       {/* Fishing guide partner */}
-      <FishingPartner tone="cream" />
+      <FishingPartner id="fishing" tone="cream" turbaza />
 
       {/* Special offer */}
       <section className="bg-pine py-16 lg:py-20">
@@ -184,20 +145,20 @@ export default function TurbazaPage() {
             {CONTACT.phone}
           </a>
           <p className="text-white/40 text-sm mt-6">
-            Отдельная территория от коттеджа WILD · 1,5 км · 135 км от Петербурга
+            135 км от Петербурга
           </p>
         </div>
       </section>
 
       {/* Pricing */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-10 lg:py-14">
+      <section id="prices" className="scroll-mt-24 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-10 lg:py-14">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-4">
           Услуги и цены
         </p>
         <h2 className="font-display text-3xl lg:text-4xl font-bold text-foreground mb-3">
           Что у нас есть
         </h2>
-        <p className="text-muted-foreground mb-12">
+        <p className="text-muted-foreground mb-6">
           Каждая услуга доступна отдельно или всё сразу по выгодной цене.
         </p>
 
@@ -214,13 +175,13 @@ export default function TurbazaPage() {
           ].map((item) => (
             <div
               key={item.name}
-              className="group flex items-center justify-between gap-6 rounded-3xl border border-border bg-white px-6 py-5 sm:px-8"
+              className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-white px-4 py-3 sm:px-8"
             >
               <div className="min-w-0">
-                <p className="text-foreground font-medium text-lg leading-tight">{item.name}</p>
+                <p className="text-foreground font-medium text-sm sm:text-lg leading-tight">{item.name}</p>
                 <p className="text-muted-foreground text-sm mt-0.5">{item.detail}</p>
               </div>
-              <span className={`shrink-0 font-display text-xl sm:text-2xl font-bold ${item.free ? "text-moss" : "text-pine"}`}>
+              <span className={`shrink-0 font-display text-base sm:text-2xl font-bold ${item.free ? "text-moss" : "text-pine"}`}>
                 {item.price}
               </span>
             </div>

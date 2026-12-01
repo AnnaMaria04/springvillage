@@ -10,9 +10,9 @@ export function Activities() {
   const [season, setSeason] = useState<Season>("summer");
 
   return (
-    <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
+    <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-10 sm:py-20 lg:py-28">
       {/* Season toggle */}
-      <div className="flex justify-center mb-14">
+      <div className="flex justify-center mb-7 sm:mb-14">
         <div className="inline-flex rounded-full border border-border bg-cream p-1">
           {(["summer", "winter"] as Season[]).map((s) => (
             <button
@@ -34,7 +34,7 @@ export function Activities() {
       </div>
 
       {season === "winter" ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center">
+        <div className="flex flex-col items-center justify-center py-12 sm:py-24 text-center">
           <p className="font-display text-3xl lg:text-4xl font-bold text-foreground mb-4">
             Скоро — зима 2026
           </p>
@@ -46,7 +46,7 @@ export function Activities() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {ACTIVITIES[season].map((activity) => (
             <Link key={activity.slug} href={`/aktivnosti/${activity.slug}`} className="group block">
-              <div className="media relative aspect-[4/3] rounded-3xl overflow-hidden bg-stone-300 mb-5">
+              <div className="media relative aspect-[4/3] rounded-3xl overflow-hidden bg-stone-300 mb-3 sm:mb-5">
                 <Image
                   src={activity.photo}
                   fill

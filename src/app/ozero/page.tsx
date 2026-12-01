@@ -57,8 +57,8 @@ export default function OzeroPage() {
       />
 
       {/* Intro + facts */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-10 sm:py-20 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-5">
               Об озере
@@ -87,7 +87,7 @@ export default function OzeroPage() {
               the lake's numbers presented like marks on a sounding line */}
           <div>
             <div className="h-px bg-lake/40" aria-hidden="true" />
-            <div className="grid grid-cols-2 lg:grid-cols-2 gap-x-8">
+            <div className="grid grid-cols-2 lg:grid-cols-2 gap-x-4 sm:gap-x-8">
               {facts.map((f) => (
                 <div key={f.label} className="relative pt-7 pb-6">
                   <span className="absolute top-0 left-0 w-px h-4 bg-lake/40" aria-hidden="true" />
@@ -106,9 +106,9 @@ export default function OzeroPage() {
       </section>
 
       {/* Fishing */}
-      <section className="bg-pine py-20 lg:py-28">
+      <section className="bg-pine py-10 sm:py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden order-2 lg:order-1">
               <Image
                 src="/images/activities/activity-fishing-catch.jpeg"
@@ -164,14 +164,14 @@ export default function OzeroPage() {
       </section>
 
       {/* Nature */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-20 lg:pt-28 pb-10 lg:pb-14">
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-10 sm:pt-20 lg:pt-28 pb-10 lg:pb-14">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-4">
           Природа
         </p>
         <h2 className="font-display text-3xl lg:text-4xl font-bold text-foreground mb-3">
           Карельский перешеек в чистом виде
         </h2>
-        <p className="text-muted-foreground max-w-2xl mb-12">
+        <p className="text-muted-foreground max-w-2xl mb-6 sm:mb-12">
           Скалы, сосны, валуны и вода — пейзаж, за которым едут на север Ленобласти. Купание летом,
           прогулки на SUP и лодке, грибы и ягоды в окрестном лесу, тишина круглый год.
         </p>
@@ -196,7 +196,7 @@ export default function OzeroPage() {
       </section>
 
       {/* Where to stay — connects to the business */}
-      <section className="bg-cream pt-12 lg:pt-16 pb-20 lg:pb-28">
+      <section className="bg-cream pt-12 lg:pt-16 pb-10 sm:pb-20 lg:pb-28">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
           <h2 className="font-display text-3xl lg:text-4xl font-bold text-foreground mb-4">
             Остановиться на берегу

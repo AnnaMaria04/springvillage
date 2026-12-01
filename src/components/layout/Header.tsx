@@ -39,7 +39,7 @@ export function Header() {
           : "bg-white/95 backdrop-blur-md shadow-sm border-b border-border"
       )}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex items-center justify-between h-[68px] lg:h-[84px]">
           <Link href="/" className="group">
             <span className={cn(
@@ -109,15 +109,15 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="lg:hidden bg-white border-t border-border">
-          <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col">
+        <div id="mobile-nav" className="lg:hidden bg-white border-t border-border max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain">
+          <nav className="max-w-7xl mx-auto px-5 py-3 flex flex-col">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="px-3 py-3.5 text-sm font-medium text-foreground hover:text-primary border-b border-border last:border-0 transition-colors"
+                className="px-3 py-3 text-sm font-medium text-foreground hover:text-primary border-b border-border last:border-0 transition-colors"
               >
                 {link.label}
               </Link>
