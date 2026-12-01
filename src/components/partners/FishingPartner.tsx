@@ -50,7 +50,7 @@ export function FishingPartner({ id, tone = "white", turbaza = false }: { id?: s
               ))}
             </ul>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-8">
+            {turbaza ? <div className="rounded-xl border border-border p-4 mb-6 text-sm text-foreground space-y-2"><p className="font-semibold">Контакты гида</p><p>Telegram: <span className="select-all">@mos1k</span></p><p>ВКонтакте: <span className="select-all">vk.com/Maksim_TripFish</span></p><p>Instagram*: <span className="select-all">@maksim_tripfish</span></p></div> : <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-8">
               <a
                 href={TELEGRAM_URL}
                 target="_blank"
@@ -78,7 +78,7 @@ export function FishingPartner({ id, tone = "white", turbaza = false }: { id?: s
                 <ExternalLink className="w-4 h-4" />
                 Instagram*
               </a>
-            </div>
+            </div>}
 
             <p className="text-sm text-muted-foreground leading-relaxed border-l-2 border-wood pl-4 mb-4">
               Рыбалку организует независимый партнёр: программа, свободные даты и оплата —

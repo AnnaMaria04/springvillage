@@ -1,14 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { LegalDocumentLink as Link } from "@/components/turbaza/legal/LegalDocumentLink";
 import { readConsent, writeConsent, type ConsentValue } from "@/lib/consent";
 
 export function CookieBanner() {
-  const pathname = usePathname();
-  const isTurbaza = pathname === "/turbaza" || pathname?.startsWith("/turbaza/");
-  const legalLinkProps = isTurbaza ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -32,11 +28,11 @@ export function CookieBanner() {
         <p className="text-sm text-white/80 leading-relaxed flex-1">
           Мы используем cookies, включая аналитические. Продолжая использование, вы
           соглашаетесь с{" "}
-          <Link href="/cookies" {...legalLinkProps} className="underline text-white hover:text-white/70 transition-colors">
+          <Link href="/cookies" className="underline text-white hover:text-white/70 transition-colors">
             использованием cookies
           </Link>{" "}
           и{" "}
-          <Link href="/privacy" {...legalLinkProps} className="underline text-white hover:text-white/70 transition-colors">
+          <Link href="/privacy" className="underline text-white hover:text-white/70 transition-colors">
             политикой конфиденциальности
           </Link>
           .

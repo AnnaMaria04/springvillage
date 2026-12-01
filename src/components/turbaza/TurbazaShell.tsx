@@ -5,6 +5,7 @@ import { Menu, X, Phone } from "lucide-react";
 import { BookingButton } from "@/components/booking/BookingButton";
 import { TURBAZA_UID } from "@/content/booking";
 import { CONTACT } from "@/content/site";
+import { LegalDocumentLink } from "./legal/LegalDocumentLink";
 
 const links = [
   { href: "#about", label: "О турбазе" },
@@ -25,9 +26,9 @@ export function TurbazaShell({ children }: { children: React.ReactNode }) {
   }, [open]);
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white border-b border-border">
+      <header id="turbaza-top" className="sticky top-0 z-50 bg-white border-b border-border">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-[68px] flex items-center justify-between gap-4">
-          <a href="/turbaza/" onClick={() => setOpen(false)} className="shrink-0">
+          <a href="#turbaza-top" onClick={() => setOpen(false)} className="shrink-0">
             <span className="font-display text-2xl font-bold leading-none block">Spring Village</span>
             <span className="text-[11px] font-semibold tracking-[0.12em] sm:tracking-[0.18em] uppercase text-muted-foreground block mt-1">Турбаза Михалёвское</span>
           </a>
@@ -53,8 +54,8 @@ export function TurbazaShell({ children }: { children: React.ReactNode }) {
             <a href={`mailto:${CONTACT.email}`} className="block mt-2 text-sm text-white/75">{CONTACT.email}</a>
           </div>
           <div className="flex flex-col gap-2 text-sm text-white/70">
-            <a href="/privacy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
-            <a href="/cookies" target="_blank" rel="noopener noreferrer">Файлы cookie</a>
+            <LegalDocumentLink href="/privacy">Политика конфиденциальности</LegalDocumentLink>
+            <LegalDocumentLink href="/cookies">Файлы cookie</LegalDocumentLink>
             <p className="text-xs text-white/50 mt-2">© {new Date().getFullYear()} Spring Village</p>
           </div>
         </div>

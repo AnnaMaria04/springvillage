@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Onest, Cormorant } from "next/font/google";
 import "./globals.css";
-import { CookieBanner } from "@/components/global/CookieBanner";
+import { turbazaLegalDocuments } from "@/components/turbaza/legal/Documents";
 import { Metrica } from "@/components/global/Metrica";
 import { SITE } from "@/content/site";
 import { SiteShell } from "@/components/layout/SiteShell";
@@ -88,8 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Перейти к содержанию
         </a>
         <BookingProvider>
-          <SiteShell>{children}</SiteShell>
-          <CookieBanner />
+          <SiteShell documents={turbazaLegalDocuments()}>{children}</SiteShell>
         </BookingProvider>
       </body>
     </html>
